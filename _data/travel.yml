@@ -1,0 +1,11 @@
+# Upcoming travel, soonest first. After a trip, delete it here and add any talk to talks.yml.
+- date: Feb 22–26, 2027
+  title: SIAM Conference on Computational Science and Engineering (CSE27)
+  location: Pittsburgh, PA
+  details: "Organizing the minisymposium “Back to the Future: A New Era of Computing”"
+- date: May 17–21, 2027
+  title: "ICERM Topical Workshop: Numerical Linear Algebra in the Era of AI"
+  location: Brown University, Providence, RI
+- date: May 24–28, 2027
+  title: SIAM Conference on Applied Linear Algebra (LA27)
+  location: Long Beach, CA

@@ -1,0 +1,49 @@
+# `area` decides which heading on the Research page a paper appears under:
+#   analog = Numerical Linear Algebra for Analog Hardware
+#   dft    = Algorithmic Advances in Density Functional Theory
+# Papers appear in the order listed here. `status`, `doi` and `arxiv` are optional.
+
+- area: analog
+  title: Noise-Adaptive Analog–Digital Preconditioning
+  authors: [Shikhar Shah, Rui Peng Li, Vassilis Kalantzis, Yuanzhe Xi]
+  venue: Preprint
+  details: "2026"
+  status: Under review
+  arxiv: "2611.17251"
+
+- area: analog
+  title: Hybrid Analog–Digital Approximate Inverse Preconditioning for Krylov Methods
+  authors: [Shikhar Shah, Rui Peng Li, Tayfun Gokmen, Vassilis Kalantzis, Lior Horesh, Yuanzhe Xi]
+  venue: Preprint
+  details: "2026"
+  status: In revision
+  arxiv: "2606.17227"
+
+- area: dft
+  title: Highly Parallel Real-Space Random Phase Approximation Using Lanczos Quadrature and Interpolation
+  authors: [Abir Haque, Edmond Chow, Shikhar Shah, Andrew J. Medford, John E. Pask, Phanish Suryanarayana]
+  venue: Preprint
+  details: "2026"
+  status: Under review
+  arxiv: "2609.16408"
+
+- area: dft
+  title: Random Phase Approximation Correlation Energy Using Real-Space Density Functional Perturbation Theory
+  authors: [Boqin Zhang, Shikhar Shah, John E. Pask, Edmond Chow, Phanish Suryanarayana]
+  venue: Journal of Chemical Theory and Computation
+  details: 21(12):6023–6033, 2025
+  doi: 10.1021/acs.jctc.5c00528
+
+- area: dft
+  title: Many-Body Electronic Correlation Energy using Krylov Subspace Linear Solvers
+  authors: [Shikhar Shah, Boqin Zhang, Hua Huang, John E. Pask, Phanish Suryanarayana, Edmond Chow]
+  venue: "SC ’24: International Conference for High Performance Computing, Networking, Storage, and Analysis"
+  details: IEEE Press, 2024
+  doi: 10.1109/SC41406.2024.00066
+
+- area: dft
+  title: Pseudodiagonalization Method for Accelerating Nonlinear Subspace Diagonalization in Density Functional Theory
+  authors: [Shikhar Shah, Phanish Suryanarayana, Edmond Chow]
+  venue: Journal of Chemical Theory and Computation
+  details: 18(6):3474–3482, 2022
+  doi: 10.1021/acs.jctc.2c00166

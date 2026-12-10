@@ -1,0 +1,44 @@
+# Site-wide settings. Restart `jekyll serve` after editing this file.
+title: Shikhar Shah
+tagline: Postdoctoral Research Fellow, Emory University
+description: >-
+  Shikhar Shah is a postdoctoral research fellow in the Department of Mathematics
+  at Emory University, working on numerical linear algebra for analog hardware and
+  algorithms for density functional theory.
+lang: en-US
+author:
+  name: Shikhar Shah
+
+# `url` and `baseurl` are left out on purpose: GitHub Pages fills them in from
+# the repository name, so the site works under any repository name.
+
+# Shown on the About Me page. The email is plain text, not a link, to deter scrapers.
+profile:
+  role: Postdoctoral Research Fellow
+  department: Department of Mathematics
+  institution: Emory University
+  location: Atlanta, GA
+  email: "shikhar.shah [at] emory [dot] edu"
+  photo: /assets/img/profile.jpg
+  links:
+    - name: Google Scholar
+      url: https://scholar.google.com/citations?user=7Ok8ygUAAAAJ
+    - name: ORCID
+      url: https://orcid.org/0000-0002-7943-8907
+    # - name: GitHub
+    #   url: https://github.com/your-username
+
+markdown: kramdown
+plugins:
+  - jekyll-seo-tag
+  - jekyll-sitemap
+
+defaults:
+  - scope: { path: "" }
+    values: { layout: page }
+
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - vendor/

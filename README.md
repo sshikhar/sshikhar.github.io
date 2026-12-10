@@ -1,0 +1,71 @@
+# Academic website
+
+A small [Jekyll](https://jekyllrb.com/) site that GitHub Pages builds on its own. The design takes
+inspiration from [al-folio](https://github.com/alshedivat/al-folio).
+
+## What to edit
+
+| To change | Edit |
+| --- | --- |
+| Bio | `index.md` |
+| Position, email, photo, profile links | `_config.yml` (restart the preview afterwards) |
+| News, education, awards | `_data/news.yml`, `_data/education.yml`, `_data/awards.yml` |
+| Research summaries | `research.md` |
+| Papers | `_data/publications.yml` |
+| Courses | `_data/teaching.yml` |
+| Travel, talks, service | `_data/travel.yml`, `_data/talks.yml`, `_data/service.yml` |
+| Puzzles | `puzzles.md` |
+| Menu | `_data/navigation.yml` |
+| Colors and fonts | top of `assets/css/main.css` |
+
+In the `.yml` files, copy an existing entry to add a new one, keep the indentation, and put quotes
+around any text that contains a colon followed by a space.
+
+To change your photo, replace `assets/img/profile.jpg`. It is shown as a square.
+
+To change a research image, save the new one in `assets/img/` and, in `research.md`, change the `image` path,
+`width`, `height` (in pixels) and `alt` description on the `banner.html` line under that heading. Images fill the text width and are never
+cropped, and need their own light background to be readable in dark mode.
+
+## Math
+
+TeX works on any page with `math: true` between the `---` lines at the top, as in `puzzles.md`. Use
+`$$n_1$$` inside a sentence. For a displayed equation, put `$$ ... $$` on its own line with a blank line
+above and below. Single dollar signs are not treated as math. Write `{ {` with a
+space if your TeX has two opening braces in a row, because Jekyll reserves `{{`.
+
+To add a puzzle, copy an existing one in `puzzles.md` and change the `number` and `difficulty`.
+
+## Preview on Windows
+
+Run once, in PowerShell:
+
+1. `winget install --id RubyInstallerTeam.RubyWithDevKit.3.3 --exact`
+2. Close PowerShell, open a new window, and check that `ruby -v` prints 3.3.
+3. `gem install bundler`
+4. In this folder: `bundle install`
+
+Then, each time you want a preview, run `bundle exec jekyll serve` in this folder and open
+<http://localhost:4000>. Saved edits appear when you refresh the page. Press Ctrl+C to stop.
+
+## Publish
+
+1. On GitHub, create an empty public repository named `<your-username>.github.io`.
+2. Git needs a name and email, and both are public in the commit history. To keep your address
+   private, use the `noreply` address from GitHub > Settings > Emails.
+3. In this folder:
+
+   ```powershell
+   git init -b main
+   git config user.name "Your Name"
+   git config user.email "your-noreply-address"
+   git add .
+   git commit -m "Create academic website"
+   git remote add origin https://github.com/<your-username>/<your-username>.github.io.git
+   git push -u origin main
+   ```
+
+4. Under Settings > Pages, check that the source is "Deploy from a branch", with `main` and `/ (root)`.
+
+The site appears at `https://<your-username>.github.io` after a minute or two. Later pushes to `main`
+update it automatically.

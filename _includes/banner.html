@@ -1,0 +1,2 @@
+{% comment %} Full-width figure that opens at full size when clicked. Pass image (a path starting with /assets/), alt (a description for screen readers), and the image's width and height in pixels, which reserve space while it loads. {% endcomment %}
+<a class="banner" href="{{ include.image | relative_url }}" title="Open full size"><img src="{{ include.image | relative_url }}" alt="{{ include.alt | escape }}" width="{{ include.width }}" height="{{ include.height }}"></a>

@@ -1,0 +1,15 @@
+{% comment %} Usage: {% raw %}{% include publications.html area="analog" %}{% endraw %} {% endcomment %}
+{% assign papers = site.data.publications | where: "area", include.area %}
+<ul class="papers">
+  {% for paper in papers %}
+  <li>
+    <strong class="paper-title">{{ paper.title | escape }}</strong>
+    <span class="sub">{% for author in paper.authors %}{% if author == site.author.name %}<b class="me">{{ author | escape }}</b>{% else %}{{ author | escape }}{% endif %}{% unless forloop.last %}, {% endunless %}{% endfor %}</span>
+    <span class="sub"><em>{{ paper.venue | escape }}</em>, {{ paper.details | escape }}{% if paper.status %} ({{ paper.status | downcase | escape }}){% endif %}</span>
+    <span class="paper-links">
+      {% if paper.doi %}<a href="https://doi.org/{{ paper.doi }}">DOI<span class="visually-hidden">: {{ paper.title | escape }}</span></a>{% endif %}
+      {% if paper.arxiv %}<a href="https://arxiv.org/abs/{{ paper.arxiv }}">arXiv<span class="visually-hidden">: {{ paper.title | escape }}</span></a>{% endif %}
+    </span>
+  </li>
+  {% endfor %}
+</ul>

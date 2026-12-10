@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <!-- A block tridiagonal matrix: blue diagonal blocks, gold off-diagonals -->
+  <rect width="32" height="32" rx="6" fill="#fff"/>
+  <g fill="#00274c"><path d="M4 4h7v7H4zM12.5 12.5h7v7h-7zM21 21h7v7h-7z"/></g>
+  <g fill="#f2a900"><path d="M12.5 4h7v7h-7zM21 12.5h7v7h-7zM4 12.5h7v7H4zM12.5 21h7v7h-7z"/></g>
+</svg>

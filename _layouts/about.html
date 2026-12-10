@@ -1,0 +1,51 @@
+---
+layout: default
+---
+{% assign me = site.profile %}
+<section class="intro">
+  <div class="intro-text">
+    <h1>{{ site.title | escape }}</h1>
+    <p class="role">
+      {{ me.role | escape }}<br>
+      {{ me.department | escape }}, {{ me.institution | escape }}<br>
+      {{ me.location | escape }}
+    </p>
+    {{ content }}
+    <ul class="contact">
+      <li>{{ me.email | escape }}</li>
+      {% for link in me.links %}<li><a href="{{ link.url }}">{{ link.name | escape }}</a></li>
+      {% endfor %}
+    </ul>
+  </div>
+  <img class="photo" src="{{ me.photo | relative_url }}" alt="Portrait of {{ site.title | escape }}" width="240" height="240">
+</section>
+
+<h2>News</h2>
+<dl class="rows">
+  {% for item in site.data.news %}
+  <div>
+    <dt>{{ item.date | escape }}</dt>
+    <dd>{% if item.url %}<a href="{{ item.url }}">{{ item.text | escape }}</a>{% else %}{{ item.text | escape }}{% endif %}</dd>
+  </div>
+  {% endfor %}
+</dl>
+
+<h2>Education</h2>
+<dl class="rows">
+  {% for item in site.data.education %}
+  <div>
+    <dt>{{ item.date | escape }}</dt>
+    <dd>
+      <strong>{{ item.degree | escape }}</strong>
+      <span class="sub">{{ item.school | escape }}</span>
+      {% if item.honors %}<em class="sub">{{ item.honors | escape }}</em>{% endif %}
+      {% if item.dissertation %}<span class="sub">Dissertation: <a href="{{ item.dissertation.url }}">{{ item.dissertation.title | escape }}</a></span>{% endif %}
+      {% for detail in item.details %}<span class="sub">{{ detail | escape }}</span>
+      {% endfor %}
+    </dd>
+  </div>
+  {% endfor %}
+</dl>
+
+<h2>Awards and Fellowships</h2>
+{% include rows.html items=site.data.awards %}

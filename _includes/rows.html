@@ -1,0 +1,13 @@
+{% comment %} Dated list. Each item has date and title, and optionally location and details. {% endcomment %}
+<dl class="rows">
+  {% for item in include.items %}
+  <div>
+    <dt>{{ item.date | escape }}</dt>
+    <dd>
+      <strong>{{ item.title | escape }}</strong>
+      {% if item.location %}<span class="sub">{{ item.location | escape }}</span>{% endif %}
+      {% if item.details %}<span class="sub">{{ item.details | escape }}</span>{% endif %}
+    </dd>
+  </div>
+  {% endfor %}
+</dl>

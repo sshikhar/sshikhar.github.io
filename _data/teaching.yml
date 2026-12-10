@@ -1,0 +1,33 @@
+# Grouped by school, newest first. `description` and `links` are optional.
+- school: Emory University
+  courses:
+    - term: Spring 2027
+      course: "MATH 315: Numerical Analysis"
+      role: Instructor
+      description: Solution of linear and nonlinear systems of equations, interpolation, least-squares approximation, numerical integration, and differentiation.
+    - term: Fall 2026
+      course: "MATH 112: Calculus II"
+      role: Instructor
+      description: Techniques of integration, infinite sequences and series, polar coordinates, introduction to differential equations.
+      links:
+        - name: Practice and challenge problems (Overleaf)
+          url: https://www.overleaf.com/read/ysgygygtxmdw#b1179e
+    - term: Spring 2026
+      course: "MATH 221: Linear Algebra"
+      role: Instructor
+      description: Systems of linear equations, matrices, determinants, linear transformations, eigenvalues and eigenvectors, least-squares.
+
+- school: Fort Valley State University
+  courses:
+    - term: May 2023
+      course: Demystifying Machine Learning (mini-course)
+      role: Co-instructor
+
+- school: Georgia Institute of Technology
+  courses:
+    - term: Spring 2023
+      course: "CX 4803: Computational Foundations of Machine Learning"
+      role: Teaching Assistant
+    - term: Fall 2020
+      course: "MATH 4640: Numerical Analysis"
+      role: Teaching Assistant

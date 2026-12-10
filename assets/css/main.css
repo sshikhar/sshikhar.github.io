@@ -1,0 +1,137 @@
+/* ---------- Heading font (only this weight, 600, is included) ---------- */
+@font-face {
+  font-family: "Source Serif 4";
+  src: url("../fonts/source-serif-4-600.woff2") format("woff2");
+  font-weight: 600;
+  font-display: swap;
+}
+
+/* ---------- Colors: light-dark(light value, dark value) ---------- */
+:root {
+  color-scheme: light dark;
+  --bg:      light-dark(#eef5fc, #001a33);   /* very light blue / a deeper Michigan blue */
+  --text:    light-dark(#1a1d24, #e8edf4);
+  --muted:   light-dark(#565c69, #a3b3c6);
+  --heading: light-dark(#00274c, #ffffff);   /* Michigan blue */
+  --link:    light-dark(#0033a0, #ffcb05);   /* Emory blue / Michigan maize */
+  --accent:  #f2a900;                        /* gold */
+  --stars:   light-dark(#b57f00, #f2a900);   /* deeper gold in light mode, so the stars stand out */
+
+  /* Header and footer bands, the same in both themes */
+  --band:        #00274c;                    /* Michigan blue */
+  --band-text:   #c3cfdd;
+  --band-accent: #ffcb05;                    /* Michigan maize */
+
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --serif: "Source Serif 4", Charter, "Bitstream Charter", "Sitka Text", Cambria, Georgia, serif;
+  --date-column: 8.5rem;
+}
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"]  { color-scheme: dark; }
+
+/* ---------- Base ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-padding-top: 1.5rem; -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+  color: var(--text);
+  font: 1.0625rem/1.65 var(--sans);
+}
+.wrap { width: 100%; max-width: 54rem; margin-inline: auto; padding-inline: 1.5rem; }
+main { flex: 1; padding-block: 3rem 4rem; }
+
+h1, h2, h3 { color: var(--heading); line-height: 1.25; text-wrap: balance; }
+h1 { font: 600 2.4rem/1.15 var(--serif); margin: 0 0 1.25rem; }
+h2 { font: 600 1.45rem/1.3 var(--serif); margin: 3rem 0 1.1rem; padding-bottom: .4rem; border-bottom: 2px solid var(--accent); }
+h3 { font-size: 1.0625rem; font-weight: 600; margin: 1.75rem 0 .75rem; }
+p { margin: 0 0 1rem; text-wrap: pretty; }
+
+a { color: var(--link); text-decoration-thickness: 1px; text-underline-offset: .18em; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.skip-link { position: absolute; left: -999px; }
+.skip-link:focus { left: 1rem; top: 1rem; z-index: 1; padding: .5rem 1rem; background: var(--bg); }
+
+/* ---------- Header and footer ---------- */
+.site-header, .site-footer { background: var(--band); color: var(--band-text); }
+.site-header .wrap { display: flex; align-items: center; gap: 1.5rem; padding-block: .9rem; }
+.brand { margin-right: auto; font: 600 1.15rem var(--serif); color: #fff; text-decoration: none; }
+nav ul { display: flex; gap: 1.5rem; margin: 0; padding: 0; list-style: none; }
+nav a { display: block; padding: .35rem 0; font-size: .975rem; color: inherit; text-decoration: none; white-space: nowrap; border-bottom: 2px solid transparent; }
+nav a:hover { color: #fff; }
+nav a[aria-current="page"] { color: #fff; border-bottom-color: var(--band-accent); }
+
+.theme-toggle { display: grid; place-items: center; width: 2.5rem; height: 2.5rem; margin-right: -.6rem; padding: 0; border: 0; border-radius: 50%; background: none; color: inherit; cursor: pointer; }
+.theme-toggle:hover { color: #fff; background: rgb(255 255 255 / .12); }
+/* Show the icon of the theme you would switch to */
+.icon-sun { display: none; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) .icon-sun { display: block; }
+  :root:not([data-theme]) .icon-moon { display: none; }
+}
+[data-theme="dark"] .icon-sun { display: block; }
+[data-theme="dark"] .icon-moon { display: none; }
+
+.site-footer { font-size: .875rem; }
+.site-footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .25rem 1.5rem; padding-block: 1.25rem; }
+
+/* ---------- About Me ---------- */
+.intro { display: flex; align-items: flex-start; gap: 3rem; }
+.intro-text { flex: 1; min-width: 0; }
+.intro h1 { margin-bottom: .5rem; }
+.role { color: var(--muted); margin-bottom: 1.5rem; }
+.photo { flex: none; width: 15rem; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 6px; }
+.contact { display: flex; flex-wrap: wrap; gap: .35rem 1.5rem; margin: 1.5rem 0 0; padding: 0; list-style: none; }
+
+/* ---------- Dated lists ---------- */
+.rows { margin: 0; }
+.rows > div { display: grid; grid-template-columns: var(--date-column) 1fr; gap: 0 1.5rem; }
+.rows > div + div { margin-top: 1.1rem; }
+.rows dt { color: var(--muted); font-variant-numeric: tabular-nums; }
+.rows dd { margin: 0; min-width: 0; }
+.sub { display: block; color: var(--muted); }
+.note { display: block; margin-top: .35rem; }
+.resource { display: inline-block; margin: .35rem 1.25rem 0 0; }
+strong { font-weight: 600; }
+
+/* ---------- Research ---------- */
+.banner { display: block; margin: 0 0 1.5rem; border-radius: 6px; cursor: zoom-in; }
+.banner img { display: block; width: 100%; height: auto; border-radius: inherit; }
+
+/* ---------- Publications ---------- */
+.papers { margin: 0; padding: 0; list-style: none; }
+.papers li + li { margin-top: 1.5rem; }
+.paper-title { display: block; text-wrap: pretty; }
+.me { font-weight: 600; color: var(--text); }
+.paper-links { display: flex; gap: 1.25rem; margin-top: .15rem; }
+
+/* ---------- Puzzles ---------- */
+.puzzle { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 1rem; }
+.stars { color: var(--stars); font-family: var(--sans); font-weight: 400; letter-spacing: .1em; }
+mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; padding-block: .25rem; }   /* wide equations scroll */
+
+/* ---------- Small screens ---------- */
+@media (max-width: 44rem) {
+  main { padding-block: 2rem 3rem; }
+  .site-header .wrap { flex-wrap: wrap; gap: 0 1rem; padding-block: .6rem .5rem; }
+  nav { order: 3; width: 100%; }
+  nav ul { flex-wrap: wrap; gap: 0 1rem; }
+  nav a { font-size: .875rem; }
+  .intro { flex-direction: column-reverse; gap: 1.5rem; }
+  .photo { width: 10rem; }
+  .rows > div { grid-template-columns: 1fr; }
+  .rows dt { font-size: .925rem; }
+}
+@media (max-width: 27rem) {
+  nav ul { max-width: 17rem; }   /* splits the menu into two even rows */
+}
+
+@media print {
+  .site-header, .site-footer, .skip-link { display: none; }
+}

@@ -1,0 +1,21 @@
+# Newest first.
+- date: "June 2026"
+  title: Hybrid digital–analog approximate inverse preconditioning
+  coauthor: Yuanzhe Xi
+  venue: Colorado Conference on Iterative and Multigrid Methods
+- date: "May 2026"
+  title: Block Jacobi preconditioning on analog hardware
+  coauthor: Yuanzhe Xi
+  venue: International Conference on Preconditioning Techniques for Scientific and Industrial Applications
+- date: "June 2024"
+  title: Preconditioning finite difference matrices from density functional theory
+  coauthor: Edmond Chow
+  venue: International Conference on Preconditioning Techniques for Scientific and Industrial Applications
+- date: "April 2024"
+  title: Block Krylov subspace methods for many Hermitian systems with complex shifts
+  coauthor: Edmond Chow
+  venue: Copper Mountain Conference on Iterative Methods
+- date: "April 2022"
+  title: Convergence of GMRES with respect to the right-hand side vector
+  coauthor: Edmond Chow
+  venue: Copper Mountain Conference on Iterative Methods
