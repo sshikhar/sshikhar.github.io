@@ -22,6 +22,9 @@
     - term: May 2023
       course: Demystifying Machine Learning (mini-course)
       role: Co-instructor
+      links:
+        - name: Georgia Tech news story
+          url: https://www.cc.gatech.edu/news/students-faculty-return-fall-classes-new-experiences-summer-break
 
 - school: Georgia Institute of Technology
   courses:
