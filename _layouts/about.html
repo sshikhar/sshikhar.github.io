@@ -40,8 +40,6 @@ layout: default
       <span class="sub">{{ item.school | escape }}</span>
       {% if item.honors %}<em class="sub">{{ item.honors | escape }}</em>{% endif %}
       {% if item.dissertation %}<span class="sub">Dissertation: <a href="{{ item.dissertation.url }}">{{ item.dissertation.title | escape }}</a></span>{% endif %}
-      {% for detail in item.details %}<span class="sub">{{ detail | escape }}</span>
-      {% endfor %}
     </dd>
   </div>
   {% endfor %}

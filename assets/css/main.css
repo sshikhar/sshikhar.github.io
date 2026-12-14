@@ -47,7 +47,7 @@ main { flex: 1; padding-block: 3rem 4rem; }
 h1, h2, h3 { color: var(--heading); line-height: 1.25; text-wrap: balance; }
 h1 { font: 600 2.4rem/1.15 var(--serif); margin: 0 0 1.25rem; }
 h2 { font: 600 1.45rem/1.3 var(--serif); margin: 3rem 0 1.1rem; padding-bottom: .4rem; border-bottom: 2px solid var(--accent); }
-h3 { font-size: 1.0625rem; font-weight: 600; margin: 1.75rem 0 .75rem; }
+h3 { font-size: 1.0625rem; font-weight: 600; margin: 1.75rem 0 .75rem; text-decoration: underline 1.5px; text-underline-offset: .25em; }
 p { margin: 0 0 1rem; text-wrap: pretty; }
 
 a { color: var(--link); text-decoration-thickness: 1px; text-underline-offset: .18em; }
@@ -116,6 +116,14 @@ strong { font-weight: 600; }
 .stars { color: var(--stars); font-family: var(--sans); font-weight: 400; letter-spacing: .1em; }
 mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; padding-block: .25rem; }   /* wide equations scroll */
 
+/* ---------- Gallery ---------- */
+/* 2 columns of squares up to 18rem (288px) wide, centered; narrower screens shrink them to fit. */
+.gallery { display: grid; grid-template-columns: repeat(2, 1fr); gap: .75rem; max-width: calc(2 * 18rem + .75rem); margin: 0 auto; padding: 0; list-style: none; }
+.gallery a { display: block; aspect-ratio: 1; overflow: hidden; border-radius: 6px; background: light-dark(#dbe6f2, #0c2b4b); cursor: zoom-in; }
+.gallery img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .3s ease; }
+.gallery a:hover img { transform: scale(1.03); }
+@media (prefers-reduced-motion: reduce) { .gallery img { transition: none; } }
+
 /* ---------- Small screens ---------- */
 @media (max-width: 44rem) {
   main { padding-block: 2rem 3rem; }
@@ -127,6 +135,7 @@ mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; padding-bl
   .photo { width: 10rem; }
   .rows > div { grid-template-columns: 1fr; }
   .rows dt { font-size: .925rem; }
+  .gallery { gap: .5rem; }
 }
 @media (max-width: 27rem) {
   nav ul { max-width: 17rem; }   /* splits the menu into two even rows */

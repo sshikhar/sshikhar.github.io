@@ -15,6 +15,7 @@ inspiration from [al-folio](https://github.com/alshedivat/al-folio).
 | Courses | `_data/teaching.yml` |
 | Travel, talks, service | `_data/travel.yml`, `_data/talks.yml`, `_data/service.yml` |
 | Puzzles | `puzzles.md` |
+| Gallery images | `assets/img/gallery/` (see below) |
 | Menu | `_data/navigation.yml` |
 | Colors and fonts | top of `assets/css/main.css` |
 
@@ -26,6 +27,22 @@ To change your photo, replace `assets/img/profile.jpg`. It is shown as a square.
 To change a research image, save the new one in `assets/img/` and, in `research.md`, change the `image` path,
 `width`, `height` (in pixels) and `alt` description on the `banner.html` line under that heading. Images fill the text width and are never
 cropped, and need their own light background to be readable in dark mode.
+
+## Gallery
+
+The Gallery page shows 4 images, in a 2 × 2 grid, from `assets/img/gallery/`, picked at random on every visit. To change
+them, add or delete images in that folder. There is no list to update: every `.jpg`, `.jpeg`, `.png`, `.webp`, `.avif`, `.gif` or `.svg` file in the folder is
+included automatically.
+
+- Every image is displayed at the same size (squares about 288 pixels wide on a computer, smaller on a
+  phone), whatever its pixel dimensions. Images that aren't square are cropped to a square from the center.
+- Images are not shrunk for you: visitors download the file as it is, and clicking an image opens it at
+  full size. A photo straight from a phone can be several MB, so resize it to about 1000 × 1000 pixels
+  (under 300 KB) first.
+- Name files descriptively with dashes, such as `lake-lanier-sunset.jpg`. The name, with dashes turned
+  into spaces, is the description read aloud by screen readers.
+- To show a different number than 4, change `show = 4` near the top of `gallery.md`. The grid stays 2
+  columns wide.
 
 ## Math
 
