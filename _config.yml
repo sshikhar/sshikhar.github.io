@@ -36,6 +36,9 @@ plugins:
 defaults:
   - scope: { path: "" }
     values: { layout: page }
+  # Google Search Console verification file: must stay online, but is not a page
+  - scope: { path: "google5c08117b821aeecc.html" }
+    values: { sitemap: false }
 
 exclude:
   - README.md
