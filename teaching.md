@@ -14,7 +14,7 @@ description: Courses taught by Shikhar Shah at Emory University and elsewhere.
       <strong>{{ item.course | escape }}</strong>
       <span class="sub">{{ item.role | escape }}</span>
       {% if item.description %}<span class="note">{{ item.description | escape }}</span>{% endif %}
-      {% for link in item.links %}<a class="resource" href="{{ link.url }}">{{ link.name | escape }}</a>{% endfor %}
+      {% for link in item.links %}<a class="resource" href="{% if link.file %}{{ link.file | prepend: '/assets/notes/' | relative_url }}{% else %}{{ link.url }}{% endif %}"{% if link.note %} title="{{ link.note | escape }}"{% endif %}>{{ link.name | escape }}</a>{% endfor %}
     </dd>
   </div>
   {% endfor %}

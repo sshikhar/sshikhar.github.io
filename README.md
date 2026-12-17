@@ -12,7 +12,7 @@ inspiration from [al-folio](https://github.com/alshedivat/al-folio).
 | News, education, awards | `_data/news.yml`, `_data/education.yml`, `_data/awards.yml` |
 | Research summaries | `research.md` |
 | Papers | `_data/publications.yml` |
-| Courses | `_data/teaching.yml` |
+| Courses, lecture notes | `_data/teaching.yml`, PDFs in `assets/notes/` (see below) |
 | Travel, talks, service | `_data/travel.yml`, `_data/talks.yml`, `_data/service.yml` |
 | Puzzles | `puzzles.md` |
 | Gallery images | `assets/img/gallery/` (see below) |
@@ -27,6 +27,23 @@ To change your photo, replace `assets/img/profile.jpg`. It is shown as a square.
 To change a research image, save the new one in `assets/img/` and, in `research.md`, change the `image` path,
 `width`, `height` (in pixels) and `alt` description on the `banner.html` line under that heading. Images fill the text width and are never
 cropped, and need their own light background to be readable in dark mode.
+
+## Lecture notes
+
+Save the PDF in `assets/notes/` with a lowercase name and dashes, such as `math-315-spring-2027-notes.pdf`.
+Then, in `_data/teaching.yml`, add a link to that course (copy the MATH 221 entry):
+
+```yaml
+      links:
+        - name: Lecture notes
+          file: math-315-spring-2027-notes.pdf
+          note: Converted from my handwritten notes with AI assistance; reviewed, but may contain errors.
+```
+
+The `note` line is optional: it shows as a tooltip when the mouse rests on the link.
+
+Links appear in the order listed. A link to a web page uses `url:` with the full address instead of `file:`.
+GitHub rejects files over 100 MB; a few MB is typical for compiled notes.
 
 ## Gallery
 

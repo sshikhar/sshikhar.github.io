@@ -97,7 +97,7 @@ nav a[aria-current="page"] { color: #fff; border-bottom-color: var(--band-accent
 .rows dd { margin: 0; min-width: 0; }
 .sub { display: block; color: var(--muted); }
 .note { display: block; margin-top: .35rem; }
-.resource { display: inline-block; margin: .35rem 1.25rem 0 0; }
+.resource { display: block; width: fit-content; margin-top: .3rem; }   /* course links, one per line */
 strong { font-weight: 600; }
 
 /* ---------- Research ---------- */

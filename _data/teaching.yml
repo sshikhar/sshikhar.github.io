@@ -1,4 +1,6 @@
 # Grouped by school, newest first. `description` and `links` are optional.
+# A link has a `name` and either a `url`, or a `file` saved in assets/notes/.
+# An optional `note` appears as a tooltip when the mouse rests on the link.
 - school: Emory University
   courses:
     - term: Spring 2027
@@ -10,12 +12,19 @@
       role: Instructor
       description: Techniques of integration, infinite sequences and series, polar coordinates, introduction to differential equations.
       links:
+        - name: Lecture notes
+          file: math-112-fall-2026-notes.pdf
+          note: Converted from my handwritten notes with AI assistance; reviewed, but may contain errors.
         - name: Practice and challenge problems (Overleaf)
           url: https://www.overleaf.com/read/ysgygygtxmdw#b1179e
     - term: Spring 2026
       course: "MATH 221: Linear Algebra"
       role: Instructor
       description: Systems of linear equations, matrices, determinants, linear transformations, eigenvalues and eigenvectors, least-squares.
+      links:
+        - name: Lecture notes
+          file: math-221-spring-2026-notes.pdf
+          note: Converted from my handwritten notes with AI assistance; reviewed, but may contain errors.
 
 - school: Fort Valley State University
   courses:
