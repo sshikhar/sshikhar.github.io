@@ -1,7 +1,7 @@
 ---
 title: Talks & Service
 permalink: /talks/
-description: Upcoming travel, conference talks, service and mentoring by Shikhar Shah.
+description: Upcoming travel, conference talks, service, and mentoring by Shikhar Shah.
 ---
 
 ## Upcoming Travel

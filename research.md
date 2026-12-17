@@ -1,7 +1,7 @@
 ---
 title: Research
 permalink: /research/
-description: Research interests, publications and preprints of Shikhar Shah.
+description: Research interests, publications, and preprints of Shikhar Shah.
 ---
 
 ## Numerical Linear Algebra for Analog Hardware

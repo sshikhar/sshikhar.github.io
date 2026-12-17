@@ -19,18 +19,31 @@ description: A rotating selection of images from Shikhar Shah.
 </ul>
 <noscript><style>.gallery li:nth-child(-n+{{ show }}) { display: block; }</style></noscript>
 <script>
-  // Shuffle the list (Fisher-Yates) and reveal the first {{ show }}; the rest are never downloaded.
+  // Show {{ show }} random images. Images shown on the previous visit are skipped,
+  // as long as enough others remain; the rest are never downloaded.
   (function () {
     var list = document.querySelector(".gallery");
     var items = Array.prototype.slice.call(list.children);
-    for (var i = items.length - 1; i > 0; i--) {
-      var j = Math.floor(Math.random() * (i + 1));
-      var swap = items[i]; items[i] = items[j]; items[j] = swap;
+    var key = "gallery-last-shown", last = [];
+    try { last = JSON.parse(localStorage.getItem(key)) || []; } catch (e) {}
+
+    function src(item) { return item.querySelector("img").getAttribute("src"); }
+    function shuffle(a) {   // Fisher-Yates
+      for (var i = a.length - 1; i > 0; i--) {
+        var j = Math.floor(Math.random() * (i + 1));
+        var swap = a[i]; a[i] = a[j]; a[j] = swap;
+      }
+      return a;
     }
-    items.slice(0, {{ show }}).forEach(function (item) {
+    var fresh = shuffle(items.filter(function (item) { return last.indexOf(src(item)) < 0; }));
+    var recent = shuffle(items.filter(function (item) { return last.indexOf(src(item)) >= 0; }));
+    var chosen = fresh.concat(recent).slice(0, {{ show }});   // recent ones only if too few others
+
+    chosen.forEach(function (item) {
       item.hidden = false;
       item.querySelector("img").loading = "eager";
       list.appendChild(item);
     });
+    try { localStorage.setItem(key, JSON.stringify(chosen.map(src))); } catch (e) {}
   })();
 </script>
