@@ -14,9 +14,10 @@
       links:
         - name: Lecture notes
           file: math-112-fall-2026-notes.pdf
-          note: Converted from my handwritten notes with AI assistance; reviewed, but may contain errors.
-        - name: Practice and challenge problems (Overleaf)
+          note: Converted from my handwritten notes with AI assistance and may contain errors
+        - name: Practice and challenge problems
           url: https://www.overleaf.com/read/ysgygygtxmdw#b1179e
+          note: Link to Overleaf
     - term: Spring 2026
       course: "MATH 221: Linear Algebra"
       role: Instructor
@@ -24,7 +25,7 @@
       links:
         - name: Lecture notes
           file: math-221-spring-2026-notes.pdf
-          note: Converted from my handwritten notes with AI assistance; reviewed, but may contain errors.
+          note: Converted from my handwritten notes with AI assistance and may contain errors
 
 - school: Fort Valley State University
   courses:
